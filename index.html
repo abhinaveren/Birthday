@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday! 🎂</title>
+<style>
+  :root{
+    --pink: #ff8fab;
+    --pink-deep: #e85d8a;
+    --lavender: #b8a1ea;
+    --peach: #ffd6a5;
+    --cream: #fff8f2;
+    --ink: #4a3b52;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body{
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(180deg, #fff0f5 0%, #fdf6ec 50%, #f3ecff 100%);
+    color: var(--ink);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  @font-face {
+    font-family: 'Georgia-fallback';
+    src: local('Georgia');
+  }
+
+  .display {
+    font-family: 'Brush Script MT', 'Segoe Script', cursive;
+  }
+
+  /* Floating confetti */
+  .confetti {
+    position: fixed;
+    top: -10px;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 2px;
+    opacity: 0.85;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+  }
+
+  .wrap{
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 60px 24px 100px;
+    text-align: center;
+  }
+
+  .balloons {
+    font-size: 2.2rem;
+    letter-spacing: 18px;
+    margin-bottom: 10px;
+    animation: bob 3s ease-in-out infinite;
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  h1.title {
+    font-size: clamp(2.4rem, 8vw, 4.2rem);
+    line-height: 1.1;
+    background: linear-gradient(90deg, var(--pink-deep), var(--lavender));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin: 10px 0 6px;
+    font-weight: 800;
+  }
+
+  .name-input-wrap {
+    margin-bottom: 28px;
+  }
+
+  .subtitle {
+    font-size: 1.15rem;
+    color: #7a6b82;
+    font-style: italic;
+    margin-bottom: 40px;
+  }
+
+  /* The "photo" joke card */
+  .photo-card {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    margin: 0 auto 42px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--peach), var(--pink));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 40px -14px rgba(232, 93, 138, 0.45);
+    transform: rotate(-3deg);
+    transition: transform 0.35s ease;
+    border: 6px solid #fff;
+  }
+
+  .photo-card:hover {
+    transform: rotate(0deg) scale(1.03);
+  }
+
+  .photo-card .content {
+    padding: 20px;
+  }
+
+  .photo-card {
+    flex-direction: column;
+    padding: 14px;
+  }
+
+  .photo-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  }
+
+  .photo-card p {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #7a3a52;
+    line-height: 1.4;
+    margin-top: 12px;
+  }
+
+  .photo-caption {
+    font-size: 0.85rem;
+    color: #a08aa8;
+    margin-top: -28px;
+    margin-bottom: 44px;
+  }
+
+  /* Message card */
+  .card {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(6px);
+    border-radius: 22px;
+    padding: 36px 30px;
+    box-shadow: 0 12px 30px -10px rgba(184, 161, 234, 0.35);
+    margin-bottom: 40px;
+    text-align: left;
+    border: 1px solid rgba(255,255,255,0.6);
+  }
+
+  .card h2 {
+    font-size: 1.4rem;
+    margin-bottom: 14px;
+    color: var(--pink-deep);
+  }
+
+  .card p {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: #5a4a5f;
+    margin-bottom: 14px;
+  }
+
+  .card p:last-child { margin-bottom: 0; }
+
+  .signoff {
+    text-align: right;
+    font-style: italic;
+    font-size: 1.1rem;
+    margin-top: 18px;
+    color: var(--pink-deep);
+  }
+
+  /* Cake button interaction */
+  .cake-section {
+    margin: 50px 0;
+  }
+
+  .cake-btn {
+    font-size: 4rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    filter: drop-shadow(0 8px 16px rgba(232,93,138,0.3));
+  }
+
+  .cake-btn:hover { transform: scale(1.12) rotate(-4deg); }
+  .cake-btn:active { transform: scale(0.95); }
+
+  .cake-hint {
+    font-size: 0.9rem;
+    color: #a08aa8;
+    margin-top: 8px;
+  }
+
+  #wish-msg {
+    margin-top: 18px;
+    font-size: 1.15rem;
+    color: var(--pink-deep);
+    font-weight: 600;
+    min-height: 30px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  #wish-msg.show { opacity: 1; }
+
+  footer {
+    margin-top: 50px;
+    font-size: 0.85rem;
+    color: #b8a8bd;
+  }
+
+  .hearts-divider {
+    font-size: 1.2rem;
+    margin: 30px 0;
+    letter-spacing: 12px;
+    color: var(--lavender);
+  }
+
+  @media (max-width: 480px) {
+    .balloons { letter-spacing: 10px; font-size: 1.8rem; }
+    .card { padding: 26px 20px; }
+    .photo-card { width: 220px; height: 220px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="balloons">🎈🎈🎈</div>
+  <h1 class="title">Happy Birthday, <span id="her-name">Sak- Shee</span>!</h1>
+  <p class="subtitle"></p>
+
+  <!-- The photo joke -->
+  <div class="photo-card">
+    <div class="content">
+      <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="cute cat placeholder photo" loading="lazy">
+      <p>i wish i had your photo here<br></p>
+    </div>
+  </div>
+  <p class="photo-caption">( send me one so I can fix this 😉 )</p>
+
+  <div class="card">
+    <h2> 🎂</h2>
+    <p>I'm bad with words, so i tried using some of skills</p>
+    <p>Hope your day is filled with good food and people who make you laugh way too much.</p>
+    <div class="signoff"></div>
+  </div>
+
+  <div class="hearts-divider">💗 💜 💗</div>
+
+  <div class="cake-section">
+    <button class="cake-btn" id="cakeBtn" aria-label="tap the cake">🎂</button>
+    <p class="cake-hint">(psst — tap the cake)</p>
+    <div id="wish-msg"></div>
+  </div>
+
+  <footer> 🎉</footer>
+</div>
+
+<script>
+  // confetti generator
+  const colors = ['#ff8fab', '#b8a1ea', '#ffd6a5', '#ffe066', '#a0e7e5'];
+  const confettiContainer = document.body;
+  const total = 30;
+
+  for (let i = 0; i < total; i++) {
+    const piece = document.createElement('div');
+    piece.classList.add('confetti');
+    const size = 6 + Math.random() * 8;
+    piece.style.width = size + 'px';
+    piece.style.height = size * 0.4 + 'px';
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    const duration = 6 + Math.random() * 8;
+    piece.style.animationDuration = duration + 's';
+    piece.style.animationDelay = (Math.random() * 8) + 's';
+    confettiContainer.appendChild(piece);
+  }
+
+  // cake click wishes
+  const wishes = [
+    "Make a wish! 🌟",
+    "Okay okay, one more for good luck 🍀",
+    "This cake counter is now legally binding 🎂",
+    "You're basically required to have a great year now",
+    "That's a lot of wishes... I like your ambition"
+  ];
+  let clicks = 0;
+  const cakeBtn = document.getElementById('cakeBtn');
+  const wishMsg = document.getElementById('wish-msg');
+
+  cakeBtn.addEventListener('click', () => {
+    wishMsg.textContent = wishes[Math.min(clicks, wishes.length - 1)];
+    wishMsg.classList.remove('show');
+    void wishMsg.offsetWidth; // reflow to restart animation
+    wishMsg.classList.add('show');
+    clicks++;
+  });
+</script>
+
+</body>
+</html>
